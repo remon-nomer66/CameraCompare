@@ -347,6 +347,28 @@ a {
   color: var(--fg);
 }
 
+.footer .source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer .star-plea {
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 215, 0, 0.12);
+  color: #ffd166;
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  letter-spacing: 0;
+  transition: background 120ms ease;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+}
+
+.footer .source-link:hover .star-plea {
+  background: rgba(255, 215, 0, 0.2);
+}
+
 .error {
   color: var(--danger);
   font-size: 12px;

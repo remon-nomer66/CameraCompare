@@ -246,8 +246,14 @@ export function App() {
           <span>© CameraCompare</span>
           <a href="#terms">{i18nValue.t('footer.terms')}</a>
           <a href="#privacy">{i18nValue.t('footer.privacy')}</a>
-          <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">
-            {i18nValue.t('footer.source')}
+          <a
+            href={GITHUB_REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="source-link"
+          >
+            <span>{i18nValue.t('footer.source')}</span>
+            <span className="star-plea">{i18nValue.t('footer.starPlea')}</span>
           </a>
         </footer>
       </div>
