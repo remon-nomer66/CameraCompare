@@ -192,7 +192,19 @@ export function App() {
             <h1>{i18nValue.t('app.title')}</h1>
             <p className="tagline">{i18nValue.t('app.tagline')}</p>
           </div>
-          <LanguageSwitch />
+          <div className="header-right">
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="star-plea-link"
+              aria-label={i18nValue.t('footer.starPlea')}
+              title={i18nValue.t('footer.starPlea')}
+            >
+              <span className="star-plea">{i18nValue.t('footer.starPlea')}</span>
+            </a>
+            <LanguageSwitch />
+          </div>
         </header>
 
         <main className="app-main">
