@@ -44,7 +44,23 @@ function makeId(): string {
   return `logo-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
+export const MAX_LOGO_SIZE_BYTES = 8 * 1024 * 1024; // 8 MB
+
+export class LogoTooLargeError extends Error {
+  constructor(public readonly size: number) {
+    super(
+      `ロゴファイルが大きすぎます (${(size / 1024 / 1024).toFixed(1)} MB / 上限 ${
+        MAX_LOGO_SIZE_BYTES / 1024 / 1024
+      } MB)`,
+    );
+    this.name = 'LogoTooLargeError';
+  }
+}
+
 export async function saveLogo(blob: Blob, name: string): Promise<StoredLogo> {
+  if (blob.size > MAX_LOGO_SIZE_BYTES) {
+    throw new LogoTooLargeError(blob.size);
+  }
   const db = await getDB();
   const record: StoredLogo = {
     id: makeId(),

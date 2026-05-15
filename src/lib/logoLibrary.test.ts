@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { hasSeenPrivacyNotice, markPrivacyNoticeSeen } from './logoLibrary';
+import {
+  LogoTooLargeError,
+  MAX_LOGO_SIZE_BYTES,
+  hasSeenPrivacyNotice,
+  markPrivacyNoticeSeen,
+  saveLogo,
+} from './logoLibrary';
 
 const NOTICE_KEY = 'cameracompare:privacyNoticeSeen';
 
@@ -16,5 +22,15 @@ describe('privacy notice helpers', () => {
     markPrivacyNoticeSeen();
     expect(hasSeenPrivacyNotice()).toBe(true);
     expect(window.localStorage.getItem(NOTICE_KEY)).toBe('1');
+  });
+});
+
+describe('saveLogo size guard', () => {
+  it('throws LogoTooLargeError when blob exceeds the limit', async () => {
+    const oversized = {
+      size: MAX_LOGO_SIZE_BYTES + 1,
+      type: 'image/png',
+    } as Blob;
+    await expect(saveLogo(oversized, 'huge.png')).rejects.toBeInstanceOf(LogoTooLargeError);
   });
 });

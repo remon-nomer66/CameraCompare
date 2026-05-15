@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../hooks/useI18n';
 import { BRAND_SCALE, MAX_BRAND_TEXT_LENGTH } from '../config/layout';
 import { disposeImage, type LoadedImage } from '../lib/loadImage';
-import { saveLogo, type StoredLogo } from '../lib/logoLibrary';
+import { LogoTooLargeError, saveLogo, type StoredLogo } from '../lib/logoLibrary';
 import {
   applyKeying,
   type KeyingParams,
@@ -167,6 +167,10 @@ export function BrandHeader({ state, onChange, scale, onScaleChange }: BrandHead
       onChange({ ...state, selectedLibraryId: saved.id });
       setRefreshKey((n) => n + 1);
     } catch (err) {
+      if (err instanceof LogoTooLargeError) {
+        setError(err.message);
+        return;
+      }
       console.error(err);
       setError('Failed to save logo');
     }
@@ -245,7 +249,7 @@ export function BrandHeader({ state, onChange, scale, onScaleChange }: BrandHead
           <input
             ref={fileInputRef}
             type="file"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/webp,image/gif,image/avif,.jpg,.jpeg,.png,.webp,.gif,.avif"
             className="file-input-hidden"
             onChange={(e) => {
               const f = e.target.files?.[0];

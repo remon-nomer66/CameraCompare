@@ -100,7 +100,7 @@ export function ImageSlot({ index, state, onChange }: ImageSlotProps) {
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/*,.heic,.heif"
+        accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.gif,.avif,.heic,.heif"
         className="file-input-hidden"
         onChange={(e) => {
           const f = e.target.files?.[0];

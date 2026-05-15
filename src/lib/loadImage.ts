@@ -17,6 +17,40 @@ export class ImageLoadError extends Error {
 
 const HEIC_MIME_TYPES = new Set(['image/heic', 'image/heif', 'image/heic-sequence']);
 
+const ALLOWED_RASTER_MIME = new Set([
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'image/avif',
+  'image/heic',
+  'image/heif',
+  'image/heic-sequence',
+]);
+
+const ALLOWED_EXTENSIONS = new Set([
+  '.jpg',
+  '.jpeg',
+  '.png',
+  '.webp',
+  '.gif',
+  '.avif',
+  '.heic',
+  '.heif',
+]);
+
+function isAllowedImageFile(file: Blob & { name?: string }): boolean {
+  const mime = file.type.toLowerCase();
+  if (mime && ALLOWED_RASTER_MIME.has(mime)) return true;
+  if (!mime) {
+    const name = file.name?.toLowerCase() ?? '';
+    for (const ext of ALLOWED_EXTENSIONS) {
+      if (name.endsWith(ext)) return true;
+    }
+  }
+  return false;
+}
+
 export function isHeic(file: Blob & { name?: string }): boolean {
   if (HEIC_MIME_TYPES.has(file.type.toLowerCase())) return true;
   const name = file.name?.toLowerCase() ?? '';
@@ -40,6 +74,11 @@ export async function loadImage(
   file: File,
   options: LoadImageOptions = {},
 ): Promise<LoadedImage> {
+  if (!isAllowedImageFile(file)) {
+    throw new ImageLoadError(
+      `非対応のファイル形式です (${file.type || file.name || 'unknown'})`,
+    );
+  }
   let blob: Blob = file;
   const sourceName = file.name || 'image';
 
@@ -70,6 +109,11 @@ export async function loadImage(
 }
 
 export async function loadImageFromBlob(blob: Blob, sourceName = 'logo'): Promise<LoadedImage> {
+  if (!isAllowedImageFile(Object.assign(blob, { name: sourceName }))) {
+    throw new ImageLoadError(
+      `非対応のファイル形式です (${blob.type || sourceName || 'unknown'})`,
+    );
+  }
   try {
     const bitmap = await createImageBitmap(blob, { imageOrientation: 'from-image' });
     return { bitmap, width: bitmap.width, height: bitmap.height, sourceName };
